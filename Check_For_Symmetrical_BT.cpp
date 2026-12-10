@@ -10,25 +10,13 @@ struct Node{
         right = right1;
     }
 };
+bool Same_BT(Node* node1, Node* node2){
+    if(!node1 || !node2) return (node1==node2);
+    return (node1->data == node2->data) && Same_BT(node1->left,node2->right) && Same_BT(node1->right,node2->left);
+}
 bool Check_For_Symmetrical_BT(Node* node){
-    queue<Node*> q;
-    q.push(node);
-    while(!q.empty()){
-        int size = q.size();
-        vector<int> temp(size);
-        for(int i = 0;i<size;i++){
-            Node* noding = q.front();
-            q.pop();
-            temp[i] = noding->data;
-            if(noding->left) q.push(noding->left);
-            if(noding->right) q.push(noding->right);
-        }
-        for(int i=0;i<int((size+1)/2);i++){
-            if(temp[i] == temp[size-i-1]) continue;
-            else return false;
-        }
-    }
-    return true;
+    if(!node) return true;
+    return Same_BT(node->left,node->right);
 }
 void Delete_Tree(Node* node){
     if(node == nullptr) return;
